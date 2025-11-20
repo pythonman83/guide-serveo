@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Guide Serveo - Partager votre projet XAMPP</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #50c878;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-bg: #f8f9fa;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress-container {
+            padding: 30px 40px;
+            background: var(--light-bg);
+            border-bottom: 3px solid #e0e0e0;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--primary-color), #667eea);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 20px;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin: 0;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            margin: 15px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .code-block::before {
+            content: 'CMD';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            color: #888;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 60px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #45b369;
+            transform: scale(1.05);
+        }
+        
+        .copy-btn.copied {
+            background: #27ae60;
+        }
+        
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            color: white;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .checklist-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+        }
+        
+        .checklist-item:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        
+        .checklist-item.checked {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            border-color: #56ab2f;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--primary-color), #667eea);
+            color: white;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--primary-color);
+        }
+        
+        .problem-card {
+            background: #fff;
+            border-left: 4px solid var(--danger-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .problem-title {
+            color: var(--danger-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .problem-title i {
+            margin-right: 10px;
+        }
+        
+        .solution-badge {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .visual-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), #667eea);
+            color: white;
+        }
+        
+        .btn-success-custom {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            color: white;
+        }
+        
+        .navigation-pills {
+            position: sticky;
+            top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-pills .nav-link {
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pills .nav-link:hover {
+            background: var(--light-bg);
+            transform: translateX(5px);
+        }
+        
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, var(--primary-color), #667eea);
+        }
+        
+        .footer-section {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .badge-custom {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .icon-lg {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .content-section {
+            padding: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .step-title {
+                font-size: 1.2rem;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .highlight-text {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .info-box h5 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-section">
+            <i class="bi bi-share-fill icon-lg"></i>
+            <h1>📋 Guide pas à pas</h1>
+            <p>Partager votre projet XAMPP avec Serveo</p>
+            <div class="mt-3">
+                <span class="badge bg-light text-dark">Port 90</span>
+                <span class="badge bg-light text-dark">mvc_tasks-V1</span>
+                <span class="badge bg-light text-dark">Gratuit</span>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <h5 class="mb-3"><i class="bi bi-list-check"></i> Progression du guide</h5>
+            <div class="progress" style="height: 25px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                     role="progressbar" 
+                     id="mainProgress" 
+                     style="width: 0%; background: linear-gradient(135deg, #667eea, #764ba2);">
+                    0%
+                </div>
+            </div>
+            <small class="text-muted mt-2 d-block">Cochez les étapes pour suivre votre progression</small>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content-section">
+            <div class="row">
+                <!-- Navigation Sidebar -->
+                <div class="col-lg-3 d-none d-lg-block">
+                    <div class="navigation-pills">
+                        <h6 class="mb-3 fw-bold">Navigation rapide</h6>
+                        <nav class="nav nav-pills flex-column">
+                            <a class="nav-link" href="#etape1">
+                                <i class="bi bi-1-circle"></i> Vérifier XAMPP
+                            </a>
+                            <a class="nav-link" href="#etape2">
+                                <i class="bi bi-2-circle"></i> Ouvrir CMD
+                            </a>
+                            <a class="nav-link" href="#etape3">
+                                <i class="bi bi-3-circle"></i> Créer le tunnel
+                            </a>
+                            <a class="nav-link" href="#etape4">
+                                <i class="bi bi-4-circle"></i> Partager l'URL
+                            </a>
+                            <a class="nav-link" href="#etape5">
+                                <i class="bi bi-5-circle"></i> Tester
+                            </a>
+                            <a class="nav-link" href="#important">
+                                <i class="bi bi-exclamation-triangle"></i> Important
+                            </a>
+                            <a class="nav-link" href="#problemes">
+                                <i class="bi bi-tools"></i> Problèmes
+                            </a>
+                            <a class="nav-link" href="#checklist">
+                                <i class="bi bi-check2-square"></i> Checklist
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- Main Content Column -->
+                <div class="col-lg-9">
+                    
+                    <!-- ÉTAPE 1 -->
+                    <div class="step-card" id="etape1">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h2 class="step-title">Vérifier que XAMPP fonctionne</h2>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-play-circle text-success"></i> 1.1 Démarrer XAMPP</h5>
+                        <ol class="list-group list-group-numbered mb-4">
+                            <li class="list-group-item d-flex align-items-center">
+                                <div class="ms-2">Ouvrez <strong>XAMPP Control Panel</strong></div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center">
+                                <div class="ms-2">Cliquez sur <span class="badge bg-success">Start</span> pour <strong>Apache</strong></div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center">
+                                <div class="ms-2">Cliquez sur <span class="badge bg-success">Start</span> pour <strong>MySQL</strong></div>
+                            </li>
+                            <li class="list-group-item d-flex align-items-center">
+                                <div class="ms-2">Les deux doivent être <span class="badge bg-success">en vert ✅</span></div>
+                            </li>
+                        </ol>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-globe text-primary"></i> 1.2 Vérifier que votre projet fonctionne localement</h5>
+                        <ol class="list-group list-group-numbered mb-3">
+                            <li class="list-group-item">Ouvrez votre navigateur (Chrome, Firefox...)</li>
+                            <li class="list-group-item">
+                                Tapez dans la barre d'adresse :
+                                <div class="code-block mt-2 position-relative">
+                                    <button class="copy-btn" onclick="copyCode(this, 'http://localhost:90/mvc_tasks-V1/')">
+                                        <i class="bi bi-clipboard"></i> Copier
+                                    </button>
+http://localhost:90/mvc_tasks-V1/</div>
+                            </li>
+                            <li class="list-group-item">Votre projet doit s'afficher correctement</li>
+                        </ol>
+                        
+                        <div class="alert alert-custom alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i> <strong>Si ça ne marche pas</strong>, vérifiez que votre dossier <code>mvc_tasks-V1</code> est bien dans <code>C:\xampp\htdocs\mvc_tasks-V1</code>
+                        </div>
+                    </div>
+                    
+                    <!-- ÉTAPE 2 -->
+                    <div class="step-card" id="etape2">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h2 class="step-title">Ouvrir l'invite de commandes Windows</h2>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-terminal"></i> 2.1 Ouvrir CMD</h5>
+                        <ol class="list-group list-group-numbered mb-3">
+                            <li class="list-group-item">
+                                Appuyez sur les touches <span class="badge bg-dark">Windows + R</span> (en même temps)
+                            </li>
+                            <li class="list-group-item">
+                                Tapez : <code class="highlight-text">cmd</code>
+                            </li>
+                            <li class="list-group-item">
+                                Appuyez sur <span class="badge bg-primary">Entrée</span>
+                            </li>
+                            <li class="list-group-item">
+                                Une fenêtre noire s'ouvre (c'est normal !) ⬛
+                            </li>
+                        </ol>
+                        
+                        <div class="alert alert-custom alert-info">
+                            <i class="bi bi-info-circle-fill"></i> <strong>Astuce :</strong> Cette fenêtre noire s'appelle "Invite de commandes" ou "CMD". C'est votre terminal Windows.
+                        </div>
+                    </div>
+                    
+                    <!-- ÉTAPE 3 -->
+                    <div class="step-card" id="etape3">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <h2 class="step-title">Créer le tunnel avec Serveo</h2>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-code-slash text-success"></i> 3.1 Taper la commande magique (PORT 90)</h5>
+                        <p>Dans la fenêtre noire (CMD), copiez-collez cette commande exactement :</p>
+                        
+                        <div class="code-block position-relative">
+                            <button class="copy-btn" onclick="copyCode(this, 'ssh -R 80:localhost:90 serveo.net')">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+ssh -R 80:localhost:90 serveo.net</div>
+                        
+                        <p class="mt-3">Puis appuyez sur <span class="badge bg-primary">Entrée</span></p>
+                        
+                        <div class="info-box">
+                            <h5><i class="bi bi-lightbulb"></i> Explication</h5>
+                            <p class="mb-0">Cette commande dit à Serveo de rediriger le trafic vers votre <strong>port 90</strong> (et non 80)</p>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-key text-warning"></i> 3.2 Première utilisation (uniquement la 1ère fois)</h5>
+                        <p>Vous verrez un message comme :</p>
+                        <div class="code-block">The authenticity of host 'serveo.net' can't be established.
+Are you sure you want to continue connecting (yes/no)?</div>
+                        
+                        <p><strong>Tapez :</strong> <code class="highlight-text">yes</code> puis <span class="badge bg-primary">Entrée</span></p>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-link-45deg text-primary"></i> 3.3 Récupérer votre URL publique</h5>
+                        <p>Serveo va afficher quelque chose comme :</p>
+                        <div class="code-block">Forwarding HTTP traffic from https://abcd1234.serveo.net</div>
+                        
+                        <div class="alert alert-custom alert-success">
+                            <i class="bi bi-star-fill"></i> <strong>C'est votre URL publique !</strong> Notez-la soigneusement.
+                        </div>
+                    </div>
+                    
+                    <!-- ÉTAPE 4 -->
+                    <div class="step-card" id="etape4">
+                        <div class="step-header">
+                            <div class="step-number">4</div>
+                            <h2 class="step-title">Partager l'URL complète</h2>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-puzzle text-info"></i> 4.1 Construire l'URL complète</h5>
+                        <p>Votre URL complète sera :</p>
+                        <div class="code-block position-relative">
+                            <button class="copy-btn" onclick="copyCode(this, 'https://abcd1234.serveo.net/mvc_tasks-V1/')">
+                                <i class="bi bi-clipboard"></i> Copier
+                            </button>
+https://abcd1234.serveo.net/mvc_tasks-V1/</div>
+                        
+                        <div class="card mt-4 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <i class="bi bi-lightbulb-fill"></i> Exemple concret
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-2">• Si Serveo vous donne : <code>https://friendly-cat.serveo.net</code></p>
+                                <p class="mb-0">• Votre URL complète est : <code class="text-success fw-bold">https://friendly-cat.serveo.net/mvc_tasks-V1/</code></p>
+                            </div>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-send text-success"></i> 4.2 Envoyer l'URL</h5>
+                        <p>Copiez cette URL complète et envoyez-la à votre contact par :</p>
+                        <div class="row g-3">
+                            <div class="col-md-3 col-6">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-envelope-fill text-primary fs-3"></i>
+                                    <p class="mb-0 mt-2 small">Email</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-whatsapp text-success fs-3"></i>
+                                    <p class="mb-0 mt-2 small">WhatsApp</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-slack text-danger fs-3"></i>
+                                    <p class="mb-0 mt-2 small">Slack</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-chat-dots-fill text-info fs-3"></i>
+                                    <p class="mb-0 mt-2 small">Autre</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ÉTAPE 5 -->
+                    <div class="step-card" id="etape5">
+                        <div class="step-header">
+                            <div class="step-number">5</div>
+                            <h2 class="step-title">Tester vous-même</h2>
+                        </div>
+                        
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-check-circle text-success"></i> 5.1 Vérifier que ça marche</h5>
+                        <ol class="list-group list-group-numbered mb-3">
+                            <li class="list-group-item">Ouvrez un nouvel onglet dans votre navigateur</li>
+                            <li class="list-group-item">Collez l'URL complète (avec <code>/mvc_tasks-V1/</code> à la fin)</li>
+                            <li class="list-group-item">Votre projet doit s'afficher !</li>
+                        </ol>
+                        
+                        <div class="alert alert-custom alert-success">
+                            <i class="bi bi-trophy-fill"></i> <strong>Félicitations !</strong> Si votre projet s'affiche, tout fonctionne parfaitement ! 🎉
+                        </div>
+                    </div>
+                    
+                    <!-- SECTION IMPORTANTE -->
+                    <div class="step-card" id="important" style="border-left-color: var(--danger-color);">
+                        <div class="step-header">
+                            <div class="step-number" style="background: linear-gradient(135deg, var(--danger-color), #ff6b6b);">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+                            <h2 class="step-title">Important à savoir</h2>
+                        </div>
+                        
+                        <h5 class="fw-bold text-success mt-4 mb-3"><i class="bi bi-check-circle-fill"></i> À FAIRE</h5>
+                        <ul class="list-group mb-4">
+                            <li class="list-group-item list-group-item-success">
+                                <i class="bi bi-check-lg"></i> Gardez XAMPP ouvert (Apache + MySQL en vert)
+                            </li>
+                            <li class="list-group-item list-group-item-success">
+                                <i class="bi bi-check-lg"></i> Gardez la fenêtre CMD ouverte
+                            </li>
+                            <li class="list-group-item list-group-item-success">
+                                <i class="bi bi-check-lg"></i> Gardez votre ordinateur allumé
+                            </li>
+                            <li class="list-group-item list-group-item-success">
+                                <i class="bi bi-check-lg"></i> Restez connecté à Internet
+                            </li>
+                        </ul>
+                        
+                        <h5 class="fw-bold text-danger mt-4 mb-3"><i class="bi bi-x-circle-fill"></i> NE PAS FAIRE</h5>
+                        <ul class="list-group mb-4">
+                            <li class="list-group-item list-group-item-danger">
+                                <i class="bi bi-x-lg"></i> Ne fermez PAS la fenêtre CMD (le tunnel se couperait)
+                            </li>
+                            <li class="list-group-item list-group-item-danger">
+                                <i class="bi bi-x-lg"></i> N'éteignez PAS XAMPP
+                            </li>
+                            <li class="list-group-item list-group-item-danger">
+                                <i class="bi bi-x-lg"></i> N'éteignez PAS votre PC
+                            </li>
+                        </ul>
+                        
+                        <h5 class="fw-bold text-primary mt-4 mb-3"><i class="bi bi-power"></i> Pour arrêter le partage</h5>
+                        <p>Quand vous avez fini la démonstration :</p>
+                        <ol class="list-group list-group-numbered">
+                            <li class="list-group-item">Dans la fenêtre CMD, appuyez sur <span class="badge bg-danger">Ctrl + C</span></li>
+                            <li class="list-group-item">Le tunnel se ferme</li>
+                            <li class="list-group-item">L'URL ne fonctionne plus ✅</li>
+                        </ol>
+                    </div>
+                    
+                    <!-- PROBLÈMES COURANTS -->
+                    <div class="step-card" id="problemes" style="border-left-color: var(--warning-color);">
+                        <div class="step-header">
+                            <div class="step-number" style="background: linear-gradient(135deg, var(--warning-color), #ffd93d);">
+                                <i class="bi bi-tools"></i>
+                            </div>
+                            <h2 class="step-title">Problèmes courants</h2>
+                        </div>
+                        
+                        <div class="accordion" id="problemsAccordion">
+                            <!-- Problème 1 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#problem1">
+                                        <i class="bi bi-1-circle me-2"></i> "ssh n'est pas reconnu..."
+                                    </button>
+                                </h2>
+                                <div id="problem1" class="accordion-collapse collapse show" data-bs-parent="#problemsAccordion">
+                                    <div class="accordion-body">
+                                        <span class="solution-badge">Solution</span>
+                                        <p>Windows 10/11 récent devrait avoir SSH. Si non :</p>
+                                        <ol>
+                                            <li>Allez dans <strong>Paramètres Windows</strong> → <strong>Applications</strong> → <strong>Fonctionnalités facultatives</strong></li>
+                                            <li>Cliquez sur <strong>Ajouter une fonctionnalité</strong></li>
+                                            <li>Cherchez <strong>Client OpenSSH</strong></li>
+                                            <li>Installez-le</li>
+                                            <li>Redémarrez CMD</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Problème 2 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem2">
+                                        <i class="bi bi-2-circle me-2"></i> "Connection refused"
+                                    </button>
+                                </h2>
+                                <div id="problem2" class="accordion-collapse collapse" data-bs-parent="#problemsAccordion">
+                                    <div class="accordion-body">
+                                        <span class="solution-badge">Solution</span>
+                                        <p>XAMPP n'est pas démarré ou le port 90 n'est pas actif</p>
+                                        <ul>
+                                            <li>Ouvrez XAMPP Control Panel</li>
+                                            <li>Démarrez Apache et MySQL</li>
+                                            <li>Vérifiez que <code>localhost:90</code> fonctionne dans votre navigateur</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Problème 3 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem3">
+                                        <i class="bi bi-3-circle me-2"></i> Page blanche ou erreur 404
+                                    </button>
+                                </h2>
+                                <div id="problem3" class="accordion-collapse collapse" data-bs-parent="#problemsAccordion">
+                                    <div class="accordion-body">
+                                        <span class="solution-badge">Solution</span>
+                                        <p>Vérifiez l'URL complète</p>
+                                        <ul>
+                                            <li>Elle doit finir par <code>/mvc_tasks-V1/</code></li>
+                                            <li>Exemple : <code>https://xxxx.serveo.net/mvc_tasks-V1/</code></li>
+                                            <li>Le chemin correspond bien à votre dossier dans <code>C:\xampp\htdocs\mvc_tasks-V1</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Problème 4 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem4">
+                                        <i class="bi bi-4-circle me-2"></i> Erreur de base de données
+                                    </button>
+                                </h2>
+                                <div id="problem4" class="accordion-collapse collapse" data-bs-parent="#problemsAccordion">
+                                    <div class="accordion-body">
+                                        <span class="solution-badge">Solution</span>
+                                        <p>Votre contact voit une erreur MySQL</p>
+                                        <ul>
+                                            <li>C'est normal si votre base de données utilise des chemins absolus</li>
+                                            <li>Vérifiez que MySQL est bien démarré dans XAMPP</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Problème 5 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#problem5">
+                                        <i class="bi bi-5-circle me-2"></i> Apache ne démarre pas sur le port 90
+                                    </button>
+                                </h2>
+                                <div id="problem5" class="accordion-collapse collapse" data-bs-parent="#problemsAccordion">
+                                    <div class="accordion-body">
+                                        <span class="solution-badge">Solution</span>
+                                        <p>Vérifiez la configuration du port</p>
+                                        <ul>
+                                            <li>Ouvrez XAMPP Control Panel</li>
+                                            <li>Cliquez sur <strong>Config</strong> à côté d'Apache</li>
+                                            <li>Vérifiez que le port 90 est bien configuré</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- DIAGRAMME VISUEL -->
+                    <div class="step-card">
+                        <h3 class="text-center mb-4"><i class="bi bi-diagram-3"></i> Résumé visuel du fonctionnement</h3>
+                        <div class="visual-diagram">
+<pre style="text-align: left; display: inline-block;">
+Votre PC                          Internet                    Contact
+┌─────────────┐                  ┌─────────┐                ┌─────────┐
+│ XAMPP       │                  │ Serveo  │                │ Son PC  │
+│ Apache :90  │──Serveo tunnel──▶│ serveur │───────────────▶│         │
+│ MySQL       │   (via CMD)      │ port 80 │                │         │
+└─────────────┘                  └─────────┘                └─────────┘
+    Port 90                                                  Voir votre
+                                                             projet !
+</pre>
+                        </div>
+                    </div>
+                    
+                    <!-- CHECKLIST FINALE -->
+                    <div class="step-card" id="checklist" style="border-left-color: var(--secondary-color);">
+                        <div class="step-header">
+                            <div class="step-number" style="background: linear-gradient(135deg, var(--secondary-color), #45b369);">
+                                <i class="bi bi-check2-square"></i>
+                            </div>
+                            <h2 class="step-title">Checklist finale</h2>
+                        </div>
+                        
+                        <p class="mb-4">Avant de partager l'URL, vérifiez chaque point :</p>
+                        
+                        <div id="checklistContainer">
+                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                <input type="checkbox" onclick="event.stopPropagation(); updateProgress();">
+                                <span>XAMPP est ouvert (Apache et MySQL en vert)</span>
+                            </div>
+                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                <input type="checkbox" onclick="event.stopPropagation(); updateProgress();">
+                                <span><code>http://localhost:90/mvc_tasks-V1/</code> fonctionne sur votre PC</span>
+                            </div>
+                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                <input type="checkbox" onclick="event.stopPropagation(); updateProgress();">
+                                <span>La commande SSH Serveo est lancée dans CMD avec <code>ssh -R 80:localhost:90 serveo.net</code></span>
+                            </div>
+                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                <input type="checkbox" onclick="event.stopPropagation(); updateProgress();">
+                                <span>Vous avez noté l'URL donnée par Serveo</span>
+                            </div>
+                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                <input type="checkbox" onclick="event.stopPropagation(); updateProgress();">
+                                <span>Vous avez ajouté <code>/mvc_tasks-V1/</code> à la fin de l'URL</span>
+                            </div>
+                            <div class="checklist-item" onclick="toggleCheck(this)">
+                                <input type="checkbox" onclick="event.stopPropagation(); updateProgress();">
+                                <span>Vous avez testé l'URL complète dans votre navigateur</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-custom alert-info mt-4">
+                            <h5 class="fw-bold"><i class="bi bi-info-circle-fill"></i> Rappel de la commande exacte</h5>
+                            <div class="code-block position-relative mt-3">
+                                <button class="copy-btn" onclick="copyCode(this, 'ssh -R 80:localhost:90 serveo.net')">
+                                    <i class="bi bi-clipboard"></i> Copier
+                                </button>
+ssh -R 80:localhost:90 serveo.net</div>
+                            <p class="mt-3 mb-0"><strong>⚠️ Attention au port 90 dans la commande !</strong></p>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-custom btn-success-custom btn-lg" onclick="showSuccessMessage()">
+                                <i class="bi bi-rocket-takeoff"></i> C'est prêt ! Envoyer l'URL
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer-section">
+            <p class="mb-2"><i class="bi bi-heart-fill text-danger"></i> Créé pour faciliter le partage de vos projets XAMPP</p>
+            <p class="mb-0"><small>Questions ? Contactez votre formateur MODE 83</small></p>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5.3.0 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Fonction pour copier le code
+        function copyCode(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalContent = button.innerHTML;
+                button.innerHTML = '<i class="bi bi-check-lg"></i> Copié !';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+                
+                showToast('Code copié !', 'Le code a été copié dans le presse-papier.', 'success');
+            });
+        }
+        
+        // Fonction pour afficher les toasts
+        function showToast(title, message, type) {
+            const toastContainer = document.querySelector('.toast-container');
+            const toastId = 'toast-' + Date.now();
+            
+            const bgColor = type === 'success' ? 'bg-success' : type === 'danger' ? 'bg-danger' : 'bg-primary';
+            
+            const toastHTML = `
+                <div id="${toastId}" class="toast align-items-center text-white ${bgColor} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong>${title}</strong><br>${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 3000 });
+            toast.show();
+            
+            toastElement.addEventListener('hidden.bs.toast', () => {
+                toastElement.remove();
+            });
+        }
+        
+        // Fonction pour toggle la checklist
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('checked');
+            } else {
+                element.classList.remove('checked');
+            }
+            
+            updateProgress();
+        }
+        
+        // Fonction pour mettre à jour la barre de progression
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('#checklistContainer input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            
+            const progressBar = document.getElementById('mainProgress');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            if (percentage === 100) {
+                showToast('Félicitations ! 🎉', 'Vous avez complété toutes les étapes !', 'success');
+            }
+        }
+        
+        // Fonction pour afficher le message de succès
+        function showSuccessMessage() {
+            const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            if (!allChecked) {
+                showToast('Attention', 'Veuillez vérifier tous les points de la checklist avant de continuer.', 'danger');
+                return;
+            }
+            
+            showToast('Excellent ! 🚀', 'Tout est prêt ! Vous pouvez maintenant partager votre URL.', 'success');
+        }
+        
+        // Smooth scroll pour la navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Highlight de la navigation active au scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.step-card[id]');
+            const navLinks = document.querySelectorAll('.navigation-pills .nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animation d'entrée au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            showToast('Bienvenue ! 👋', 'Suivez les étapes une par une pour partager votre projet.', 'success');
+        });
+        
+        // Initialiser les tooltips Bootstrap
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>
